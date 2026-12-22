@@ -1,9 +1,19 @@
+#!/usr/bin/env wolframscript
+(* ::Package:: *)
+
+(* ::Title:: *)
+(*This file produces coefficients needed for the s-, t-, and u-channel exchange diagrams defined in section 5.2 of the paper "AdS Boundary Correlators from String Field Theory" by Cho, Gomide, Pitombo, and Scheinpflug.*)
+(**)
+(*It first performs transformation to the reduced correlator and then series-expand the integrands in appropriate plumbing variables in s-, t-, and u-channels.*)
+(**)
+(*This code is produced by ChatGPT Astra 6.3 under the supervision of the authors.*)
+
+
 (* ::Title:: *)
 (* From four axions (5.15) to the reduced sphere (5.20) and its three plumbing expansions *)
 
-(* Run with  wolframscript -file seriesExpand.wls
-   Or evaluate Get[".../seriesExpand.wls"] in a fresh Mathematica kernel.
-   Only built-in Wolfram Language functions are used. All arithmetic is exact.
+
+(* Only built-in Wolfram Language functions are used. All arithmetic is exact.
 
    The first section derives iTilde, using the Ward identity and the
    integrated row relation in Appendix I.3.2. For the intermediate steps use
@@ -47,11 +57,15 @@ show[label_,expr_] := If[$FrontEnd === Null,
   Print[label," = ",ToString[expr,InputForm,PageWidth->Infinity]],
   Print[Row[{Style[label,Bold]," = ",expr}]]];
 
+
+
 (* ::Section:: *)
 (* 1. From the axion integrand to H(u,v), before cutting the sphere *)
 
+
 (* ::Subsection:: *)
 (* 1a. The input in (5.15)-(5.16) and Table 1 *)
+
 
 (* Write Dbulk[F] for the integral (5.30) over Y and the four t_i.
    We want u^2 H/(P12 P34)^4, with u=P12 P34/(P13 P24) and
@@ -98,8 +112,11 @@ logBasis = {sv[{0,1}]->sv[{0}] sv[{1}]/2,
 v0 = toI Coefficient[axionBracket,eps,0];
 vExplicit = toI (Coefficient[axionBracket,eps,1] /. logBasis);
 
+
+
 (* ::Subsection:: *)
 (* 1b. Eliminate the four row sums, including their order-eps contribution *)
+
 
 (* delta_i = Sum_{j!=i} S-hat_ij. Solve for the four dependent entries
    at fixed aS and aT. A bar means evaluation at delta = 0. *)
@@ -139,14 +156,17 @@ vRows = v0 /. solveRows;
 uRows = Table[(D[vRows,deltas[[i]]] /. atZero) +
    Sum[rows[[j]] (D[vRows,deltas[[i]],deltas[[j]]] /. atZero)/2,{j,4}],{i,4}];
 i0 = Factor[v0 /. bar];
-check[zeroQ[v0-i0-rows.uRows],"exact decomposition of calK/2"];
+check[zeroQ[v0-i0-rows . uRows],"exact decomposition of calK/2"];
 rowCorrection = Together[Total[Table[rowOp[i,uRows[[i]]],{i,4}]] /. bar];
 (* The explicit first-order term already carries eps, so use only its bar. *)
 i1Explicit = vExplicit /. bar;
 i1 = i1Explicit + rowCorrection;
 
+
+
 (* ::Subsection:: *)
 (* 1c. Invert the superconformal Ward identity (I.36), (I.48)-(I.50), (I.58) *)
+
 
 (* The component relation is the physical input in addition to (5.15).
    Use its integrand form (I.48) on the uncut sphere:
@@ -227,8 +247,11 @@ wordV = Expand[linearV + (sv[{}]-1) (linearV /. _sv -> 0)];
 check[zeroQ[(wordV /. sv[{}]->1)-linearV] &&
   zeroQ[(wordV /. sv[w_]:>scale sv[w])-scale wordV],"shuffle linearity"];
 
+
+
 (* ::Section:: *)
 (* 2. Plumbing, the measure and the holomorphic series *)
+
 
 (* Glue infinity on the left sphere to zero on the right using (D.1),
    (D.4). If xi = 1/(r zetaL) + 1/2, then r zetaR = lambda (xi-1/2).
@@ -275,8 +298,11 @@ h[c_,m_Integer?Positive] := h[c,m] = With[
   {alpha=chart[c]["alpha"], beta=chart[c]["beta"]},
   Expand[((alpha-beta) h[c,m-1]/4 + (m-2-alpha-beta) h[c,m-2]/16)/m]];
 
+
+
 (* ::Section:: *)
 (* 3. Pull back the single-valued functions through weight three *)
+
 
 (* Use (F.1)-(F.2) in the actual chart. Write
    L_w(z_c) = Sum lambda^m lambdabar^n C[w,m,n](ell).
@@ -319,8 +345,11 @@ coef[c_,w_List,0,n_Integer?Positive] /; w =!= {} :=
   coef[c,w,0,n] = invertLog[
     Sum[letter[c,Last[w],i] coef[c,Most[w],0,n-i],{i,0,n}],n,Length[w]];
 
+
+
 (* ::Section:: *)
 (* 4. The angular integral, (5.23)-(5.25) *)
+
 
 (* The twist integral gives delta_ij exp(-i ell) for lambda^i lambdabar^j,
    where i and j are integer degrees. Thus m=n-o, and D_n^(0)=h_m^2/aT^2.
@@ -337,8 +366,11 @@ diagonal[c_,n_] := Module[{m=n-chart[c]["o"],d0,d1},
   {d0, Table[Cancel[Coefficient[d1,ell,k]],{k,0,3}]}
 ];
 
+
+
 (* ::Section:: *)
 (* 5. Geometric subtraction and Laurent coefficients, (5.27)-(5.41) *)
+
 
 (* For a polynomial vector v={v0,...,v3}, each ell^k integrates to
    (-d/dd)^k exp(-T d)/d with d=n-a. The finite [0,T] interval in
@@ -414,8 +446,11 @@ levelData[c:("s"|"t"|"u"),n_Integer?NonNegative] := levelData[c,n] = Module[
               "P"->pp,"Q"->qq|>]
 ];
 
+
+
 (* ::Section:: *)
 (* 6. Display exact results. Each channel is calculated separately. *)
+
 
 (* In a notebook, group a long polynomial by powers of the pole variable.
    On the command line print complete, copyable InputForm expressions. *)
@@ -457,21 +492,37 @@ showChannel[c_,max_] := Module[{info=chart[c],a,b},
 Print["(D.6)  lambda = r^2 q, ell = -log|lambda|^2, cutT = -4 log r"];
 show["Z(lambda)",plumbZ];
 
+
+
 (* ::Section:: *)
 (* s channel. z -> 0, expand at fixed aT. *)
+
+
 sData = showChannel["s",lastLevel];
+
+
 
 (* ::Section:: *)
 (* t channel. z -> 1, expand at fixed aS. There is no n=0 term. *)
+
+
 tData = showChannel["t",lastLevel];
+
+
 
 (* ::Section:: *)
 (* u channel. z -> infinity, expand at fixed aT with aS = -aU-aT. *)
+
+
 uData = showChannel["u",lastLevel];
 seriesResults = <|"s"->sData, "t"->tData, "u"->uData|>;
 
+
+
 (* ::Section:: *)
 (* Combine level zero and check the massive poles under crossing. *)
+
+
 Print["\n========== Level zero, (5.28) =========="];
 lightSum = Total[Table[seriesResults[c][0]["J0"] +
                 eps seriesResults[c][0]["J1"],{c,{"s","t","u"}}]];
