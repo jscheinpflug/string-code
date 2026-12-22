@@ -1,0 +1,1108 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     37683,       1098]
+NotebookOptionsPosition[     37074,       1078]
+NotebookOutlinePosition[     37464,       1094]
+CellTagsIndexPosition[     37421,       1091]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"===", 
+      RowBox[{"==", 
+       RowBox[{"cell", " ", "1"}]}]}], ":", "S1"}], ",", "trace", ",", 
+    RowBox[{
+     RowBox[{"strip", " ", "KN", " ", 
+      RowBox[{"(", 
+       RowBox[{"same", " ", "steps", " ", "as", " ", "the", " ", "5", 
+        RowBox[{"pt", "/", "6"}], "pt", " ", "cells"}], ")"}]}], "===", 
+     "=="}]}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+    "sc", "=", \
+"\"\</Users/joaogomide/Documents/Notebooks/AdSVirasoroShapiro/string-code \
+pipeline/\>\""}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Get", "[", 
+     RowBox[{"sc", "<>", "\"\<traceScripts/gammaTrace.wl\>\""}], "]"}], ";"}],
+    "\n", 
+   RowBox[{
+    RowBox[{"corr2nd4pt", "=", 
+     RowBox[{"Get", "[", 
+      RowBox[{"sc", "<>", "\"\<corr2nd4pt.m\>\""}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"corr2nd4ptS1", "=", 
+     RowBox[{"corr2nd4pt", "//.", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"\[Alpha]p", ":>", "1"}], ",", 
+        RowBox[{
+         RowBox[{"dot", "[", 
+          RowBox[{
+           RowBox[{"der", "[", 
+            RowBox[{"A1", "[", "__", "]"}], "]"}], ",", 
+           RowBox[{"der", "[", 
+            RowBox[{"A2", "[", "__", "]"}], "]"}]}], "]"}], ":>", 
+         RowBox[{"S", "[", 
+          RowBox[{"1", ",", "2"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"dot", "[", 
+          RowBox[{
+           RowBox[{"der", "[", 
+            RowBox[{"A3", "[", "__", "]"}], "]"}], ",", 
+           RowBox[{"der", "[", 
+            RowBox[{"A4", "[", "__", "]"}], "]"}]}], "]"}], ":>", 
+         RowBox[{"S", "[", 
+          RowBox[{"3", ",", "4"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"dot", "[", 
+          RowBox[{
+           RowBox[{"der", "[", 
+            RowBox[{"A1", "[", "__", "]"}], "]"}], ",", 
+           RowBox[{"der", "[", 
+            RowBox[{"A3", "[", "__", "]"}], "]"}]}], "]"}], ":>", 
+         RowBox[{"S", "[", 
+          RowBox[{"1", ",", "3"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"dot", "[", 
+          RowBox[{
+           RowBox[{"der", "[", 
+            RowBox[{"A2", "[", "__", "]"}], "]"}], ",", 
+           RowBox[{"der", "[", 
+            RowBox[{"A4", "[", "__", "]"}], "]"}]}], "]"}], ":>", 
+         RowBox[{"S", "[", 
+          RowBox[{"2", ",", "4"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"dot", "[", 
+          RowBox[{
+           RowBox[{"der", "[", 
+            RowBox[{"A1", "[", "__", "]"}], "]"}], ",", 
+           RowBox[{"der", "[", 
+            RowBox[{"A4", "[", "__", "]"}], "]"}]}], "]"}], ":>", 
+         RowBox[{"S", "[", 
+          RowBox[{"1", ",", "4"}], "]"}]}], ",", 
+        RowBox[{
+         RowBox[{"dot", "[", 
+          RowBox[{
+           RowBox[{"der", "[", 
+            RowBox[{"A2", "[", "__", "]"}], "]"}], ",", 
+           RowBox[{"der", "[", 
+            RowBox[{"A3", "[", "__", "]"}], "]"}]}], "]"}], ":>", 
+         RowBox[{"S", "[", 
+          RowBox[{"2", ",", "3"}], "]"}]}]}], "}"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"corr2nd4ptTraced", "=", 
+     RowBox[{"TraceCorrelator", "[", 
+      RowBox[{"Expand", "[", "corr2nd4ptS1", "]"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"KNs", "=", 
+     RowBox[{"1", "/", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"I", "^", 
+         RowBox[{"(", 
+          RowBox[{"2", "*", 
+           RowBox[{"S", "[", 
+            RowBox[{"2", ",", "3"}], "]"}]}], ")"}]}], "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "-", "z"}], ")"}], "^", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"1", "/", "2"}], ")"}], "*", 
+           RowBox[{"S", "[", 
+            RowBox[{"3", ",", "4"}], "]"}]}], ")"}]}], "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"-", "z"}], ")"}], "^", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"1", "/", "2"}], ")"}], "*", 
+           RowBox[{"S", "[", 
+            RowBox[{"2", ",", "4"}], "]"}]}], ")"}]}], "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "-", "zbar"}], ")"}], "^", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"1", "/", "2"}], ")"}], "*", 
+           RowBox[{"S", "[", 
+            RowBox[{"3", ",", "4"}], "]"}]}], ")"}]}], "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"-", "zbar"}], ")"}], "^", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"1", "/", "2"}], ")"}], "*", 
+           RowBox[{"S", "[", 
+            RowBox[{"2", ",", "4"}], "]"}]}], ")"}]}], "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", "1"}], "+", 
+           RowBox[{"1", "/", "\[Epsilon]"}]}], ")"}], "^", 
+         RowBox[{"S", "[", 
+          RowBox[{"1", ",", "3"}], "]"}]}], "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", "z"}], "+", 
+           RowBox[{"1", "/", "\[Epsilon]"}]}], ")"}], "^", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"1", "/", "2"}], ")"}], "*", 
+           RowBox[{"S", "[", 
+            RowBox[{"1", ",", "4"}], "]"}]}], ")"}]}], "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", "zbar"}], "+", 
+           RowBox[{"1", "/", "\[Epsilon]"}]}], ")"}], "^", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"1", "/", "2"}], ")"}], "*", 
+           RowBox[{"S", "[", 
+            RowBox[{"1", ",", "4"}], "]"}]}], ")"}]}], "*", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "/", "\[Epsilon]"}], ")"}], "^", 
+         RowBox[{"S", "[", 
+          RowBox[{"1", ",", "2"}], "]"}]}]}], ")"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"corr2nd4ptTracedPure", "=", 
+     RowBox[{
+      RowBox[{"Expand", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", "/", "KNs"}], ")"}], "*", "corr2nd4ptTraced"}], "]"}], "/.",
+       " ", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", "b_", ")"}], "^", 
+        RowBox[{"(", "e_", ")"}]}], ":>", 
+       RowBox[{"b", "^", 
+        RowBox[{"Expand", "[", "e", "]"}]}]}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"===", 
+       RowBox[{"==", 
+        RowBox[{"cell", " ", "2"}]}]}], ":", 
+      RowBox[{"Fourier", " ", "weight", " ", "of", " ", "the", " ", "O", 
+       RowBox[{"(", 
+        RowBox[{"1", "/", 
+         RowBox[{"R", "^", "2"}]}], ")"}], " ", "correction", " ", "of", " ", 
+       "leg", " ", "n"}]}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{
+       "integrated", " ", "by", " ", "parts", " ", "onto", " ", "the", " ", 
+        "correlator"}], "===", 
+       RowBox[{"==", 
+        RowBox[{"S", "[", 
+         RowBox[{"i", ",", "j"}], "]"}]}]}], "=", 
+      RowBox[{
+       RowBox[{"dot", "[", 
+        RowBox[{
+         RowBox[{"der", "[", "Ai", "]"}], ",", 
+         RowBox[{"der", "[", "Aj", "]"}]}], "]"}], "=", 
+       RowBox[{"K_i", ".", "K_j"}]}]}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"with", " ", "K_i"}], "=", 
+       RowBox[{
+        RowBox[{"I", " ", "k_i"}], "=", 
+        RowBox[{
+         RowBox[{"-", "\[Omega]_i"}], " ", "p_i", " ", "the", " ", 
+         "derivative", " ", "eigenvalue", " ", "of", " ", "leg", " ", 
+         RowBox[{"i", ".", "Leg"}], " ", "n", " ", "carries", " ", 
+         RowBox[{"e", "^", 
+          RowBox[{"{", 
+           RowBox[{"Q", ".", "X"}], "}"}]}], " ", 
+         RowBox[{"(", 
+          RowBox[{"Q", "=", 
+           RowBox[{"I", " ", "q", " ", "off", " ", "shell"}]}], ")"}]}]}]}], ";", 
+      RowBox[{
+       RowBox[{"X", "^", "mu"}], "->", 
+       RowBox[{"d", "/", "dQ_mu"}]}]}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"i", ".", "e", ".", 
+        RowBox[{"[", 
+         RowBox[{"P", 
+          RowBox[{"(", 
+           RowBox[{"I", " ", "d_q"}], ")"}], " ", 
+          RowBox[{"delta", "^", "10"}], 
+          RowBox[{"(", 
+           RowBox[{"q", "-", "k_n"}], ")"}]}], "]"}]}], " ", "integrated", " ",
+        "by", " ", "parts"}], "=", 
+      RowBox[{
+       RowBox[{"P", 
+        RowBox[{"(", "d_Q", ")"}], " ", "at", " ", "Q"}], "=", 
+       RowBox[{
+        RowBox[{"K_n", ".", "StringCode"}], " ", 
+        RowBox[{"labels", ":", 
+         RowBox[{"A1", " ", "at", " ", 
+          RowBox[{"1", "/", "\[Epsilon]"}], " ", 
+          RowBox[{"(", 
+           RowBox[{"main", " ", "4"}], ")"}]}]}]}]}]}], ",", 
+     RowBox[{"A2", " ", "at", " ", "0", " ", 
+      RowBox[{"(", 
+       RowBox[{"main", " ", "1"}], ")"}]}], ",", 
+     RowBox[{"A3", " ", "at", " ", "1", " ", 
+      RowBox[{"(", 
+       RowBox[{"main", " ", "3"}], ")"}]}], ",", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"A4", " ", "at", " ", "z", " ", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"main", " ", "2"}], ")"}], ".", "Zero"}], " ", "mode", " ", 
+        "x0"}], "=", 
+       RowBox[{"0", " ", 
+        RowBox[{"(", 
+         RowBox[{"as", " ", "in", " ", "IBP34"}], ")"}]}]}], ";", 
+      RowBox[{
+       RowBox[{"unit", " ", "local", " ", "radii", " ", "r"}], "=", 
+       RowBox[{"r_i", "=", "1"}]}], ";", 
+      RowBox[{
+       RowBox[{"S", "[", 
+        RowBox[{"n", ",", "n"}], "]"}], " ", "kept", " ", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"on", " ", "shell", " ", "it", " ", "is", " ", "O", 
+          RowBox[{"(", 
+           RowBox[{"1", "/", 
+            RowBox[{"R", "^", "2"}]}], ")"}]}], ")"}], "."}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"SetAttributes", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"PA", ",", "PS", ",", "dAx"}], "}"}], ",", "Orderless"}], 
+     "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"sS", "[", 
+      RowBox[{"i_", ",", "j_"}], "]"}], ":=", 
+     RowBox[{"S", "@@", 
+      RowBox[{"Sort", "[", 
+       RowBox[{"{", 
+        RowBox[{"i", ",", "j"}], "}"}], "]"}]}]}], ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"physical", " ", "KN"}], "=", 
+     RowBox[{
+      RowBox[{"Exp", "[", 
+       RowBox[{"Sum", " ", 
+        RowBox[{"knC", "[", 
+         RowBox[{"{", 
+          RowBox[{"i", ",", "j"}], "}"}], "]"}], " ", 
+        RowBox[{"S", "[", 
+         RowBox[{"i", ",", "j"}], "]"}]}], "]"}], " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"App", " ", "E", " ", 
+         RowBox[{"eqn", ":", "KN"}]}], ",", 
+        RowBox[{"without", " ", 
+         RowBox[{"StringCode", "'"}], "s", " ", 
+         RowBox[{"I", "^", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"-", "2"}], " ", "S23"}], ")"}]}], " ", "phase"}]}], 
+       ")"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"knC", "=", 
+     RowBox[{"<|", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"1", ",", "2"}], "}"}], "->", 
+        RowBox[{"-", 
+         RowBox[{"Log", "[", 
+          RowBox[{"1", "/", "\[Epsilon]"}], "]"}]}]}], ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"1", ",", "3"}], "}"}], "->", 
+        RowBox[{"-", 
+         RowBox[{"Log", "[", 
+          RowBox[{
+           RowBox[{"-", "1"}], "+", 
+           RowBox[{"1", "/", "\[Epsilon]"}]}], "]"}]}]}], ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"1", ",", "4"}], "}"}], "->", 
+        RowBox[{
+         RowBox[{"-", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Log", "[", 
+             RowBox[{
+              RowBox[{"-", "z"}], "+", 
+              RowBox[{"1", "/", "\[Epsilon]"}]}], "]"}], "+", 
+            RowBox[{"Log", "[", 
+             RowBox[{
+              RowBox[{"-", "zbar"}], "+", 
+              RowBox[{"1", "/", "\[Epsilon]"}]}], "]"}]}], ")"}]}], "/", 
+         "2"}]}], ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"2", ",", "3"}], "}"}], "->", "0"}], ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"2", ",", "4"}], "}"}], "->", 
+        RowBox[{
+         RowBox[{"-", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Log", "[", 
+             RowBox[{"-", "z"}], "]"}], "+", 
+            RowBox[{"Log", "[", 
+             RowBox[{"-", "zbar"}], "]"}]}], ")"}]}], "/", "2"}]}], ",", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"3", ",", "4"}], "}"}], "->", 
+        RowBox[{
+         RowBox[{"-", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"Log", "[", 
+             RowBox[{"1", "-", "z"}], "]"}], "+", 
+            RowBox[{"Log", "[", 
+             RowBox[{"1", "-", "zbar"}], "]"}]}], ")"}]}], "/", "2"}]}]}], 
+      "|>"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"axEll", "[", "n_", "]"}], ":=", 
+     RowBox[{"AssociationThread", "[", 
+      RowBox[{
+       RowBox[{"DeleteCases", "[", 
+        RowBox[{
+         RowBox[{"Range", "[", "4", "]"}], ",", "n"}], "]"}], "->", 
+       RowBox[{"(", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"knC", "[", 
+           RowBox[{"Sort", "[", 
+            RowBox[{"{", 
+             RowBox[{"n", ",", "#"}], "}"}], "]"}], "]"}], "&"}], "/@", 
+         RowBox[{"DeleteCases", "[", 
+          RowBox[{
+           RowBox[{"Range", "[", "4", "]"}], ",", "n"}], "]"}]}], ")"}]}], 
+      "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"axElly", "[", "n_", "]"}], ":=", 
+     RowBox[{"If", "[", 
+      RowBox[{
+       RowBox[{"n", "==", "1"}], ",", 
+       RowBox[{"-", 
+        RowBox[{"Log", "[", 
+         RowBox[{"1", "/", "\[Epsilon]"}], "]"}]}], ",", "0"}], "]"}]}], 
+    ";"}], "   ", 
+   RowBox[{"(*", 
+    RowBox[{"off", "-", 
+     RowBox[{"shell", " ", "leg", " ", "at", " ", 
+      RowBox[{"1", "/", 
+       RowBox[{"\[Epsilon]", ":", 
+        RowBox[{"inversion", " ", "factor", " ", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"1", "/", "\[Epsilon]"}], ")"}], "^", 
+          RowBox[{"(", 
+           RowBox[{"-", 
+            RowBox[{"Q", ".", "Q"}]}], ")"}]}]}]}]}]}]}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"D_mu", "=", 
+       RowBox[{
+        RowBox[{"Exp", "[", 
+         RowBox[{"-", "kn"}], "]"}], " ", 
+        RowBox[{"d", "/", "dQ_mu"}], " ", 
+        RowBox[{"Exp", "[", "kn", "]"}]}]}], ";", 
+      RowBox[{
+       RowBox[{
+       "G", " ", "depends", " ", "on", " ", "Q", " ", "through", " ", 
+        RowBox[{"QK", "[", "j", "]"}]}], "=", 
+       RowBox[{"Q", ".", "K_j"}]}]}], ",", 
+     RowBox[{"QQ", "=", 
+      RowBox[{"Q", ".", "Q"}]}], ",", 
+     RowBox[{"vec", "[", 
+      RowBox[{"q", ",", "mu"}], "]"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"axD", "[", 
+      RowBox[{"e_", ",", "mu_", ",", "n_", ",", "ell_", ",", "elly_"}], "]"}],
+      ":=", 
+     RowBox[{"Module", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"x", "=", 
+          RowBox[{"e", "/.", " ", 
+           RowBox[{
+            RowBox[{"vec", "[", 
+             RowBox[{"q", ",", "nu_"}], "]"}], ":>", 
+            RowBox[{"qv", "[", "nu", "]"}]}]}]}], ",", "vs", ",", 
+         RowBox[{"others", "=", 
+          RowBox[{"DeleteCases", "[", 
+           RowBox[{
+            RowBox[{"Range", "[", "4", "]"}], ",", "n"}], "]"}]}]}], "}"}], ",", 
+       RowBox[{
+        RowBox[{"vs", "=", 
+         RowBox[{"Union", "[", 
+          RowBox[{"Cases", "[", 
+           RowBox[{"x", ",", "_qv", ",", "Infinity"}], "]"}], "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"Sum", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"D", "[", 
+               RowBox[{"x", ",", 
+                RowBox[{"QK", "[", "j", "]"}]}], "]"}], " ", 
+              RowBox[{"vec", "[", 
+               RowBox[{
+                RowBox[{"k", "[", "j", "]"}], ",", "mu"}], "]"}]}], ",", 
+             RowBox[{"{", 
+              RowBox[{"j", ",", "others"}], "}"}]}], "]"}], "+", 
+           RowBox[{"2", " ", 
+            RowBox[{"D", "[", 
+             RowBox[{"x", ",", "QQ"}], "]"}], " ", 
+            RowBox[{"vec", "[", 
+             RowBox[{"q", ",", "mu"}], "]"}]}], "+", 
+           RowBox[{"Total", "[", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"(", 
+               RowBox[{
+                RowBox[{"D", "[", 
+                 RowBox[{"x", ",", "#"}], "]"}], " ", 
+                RowBox[{"dAx", "[", 
+                 RowBox[{"mu", ",", 
+                  RowBox[{"#", "[", 
+                   RowBox[{"[", "1", "]"}], "]"}]}], "]"}]}], ")"}], "&"}], "/@",
+              "vs"}], "]"}], "+", 
+           RowBox[{"x", " ", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{"Sum", "[", 
+               RowBox[{
+                RowBox[{
+                 RowBox[{"ell", "[", "j", "]"}], " ", 
+                 RowBox[{"vec", "[", 
+                  RowBox[{
+                   RowBox[{"k", "[", "j", "]"}], ",", "mu"}], "]"}]}], ",", 
+                RowBox[{"{", 
+                 RowBox[{"j", ",", "others"}], "}"}]}], "]"}], "+", 
+              RowBox[{"2", " ", "elly", " ", 
+               RowBox[{"vec", "[", 
+                RowBox[{"q", ",", "mu"}], "]"}]}]}], ")"}]}]}], ")"}], "/.", 
+         " ", 
+         RowBox[{
+          RowBox[{"qv", "[", "nu_", "]"}], ":>", 
+          RowBox[{"vec", "[", 
+           RowBox[{"q", ",", "nu"}], "]"}]}]}]}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Q", "->", "K_n"}], ",", 
+     RowBox[{
+      RowBox[{"then", " ", "contract"}], ";", 
+      RowBox[{"all", " ", "K_j", " ", "lie", " ", "in", " ", "AdS5"}]}], ",", 
+     
+     RowBox[{"so", " ", "PS", " ", "kills", " ", "them"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"axContract", "[", 
+      RowBox[{"e_", ",", "n_"}], "]"}], ":=", 
+     RowBox[{"Expand", "[", 
+      RowBox[{
+       RowBox[{"Expand", "[", 
+        RowBox[{"e", "/.", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"vec", "[", 
+             RowBox[{"q", ",", "m_"}], "]"}], ":>", 
+            RowBox[{"vec", "[", 
+             RowBox[{
+              RowBox[{"k", "[", "n", "]"}], ",", "m"}], "]"}]}], ",", 
+           RowBox[{
+            RowBox[{"QK", "[", "j_", "]"}], ":>", 
+            RowBox[{"sS", "[", 
+             RowBox[{"n", ",", "j"}], "]"}]}], ",", 
+           RowBox[{"QQ", ":>", 
+            RowBox[{"S", "[", 
+             RowBox[{"n", ",", "n"}], "]"}]}]}], "}"}]}], "]"}], "//.", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"dAx", "[", 
+           RowBox[{"m_", ",", "m_"}], "]"}], ":>", "10"}], ",", 
+         RowBox[{
+          RowBox[{"PA", "[", 
+           RowBox[{"m_", ",", "m_"}], "]"}], ":>", "5"}], ",", 
+         RowBox[{
+          RowBox[{"PS", "[", 
+           RowBox[{"m_", ",", "m_"}], "]"}], ":>", "5"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"dAx", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"vec", "[", 
+            RowBox[{"v_", ",", "m_"}], "]"}]}], ":>", 
+          RowBox[{"vec", "[", 
+           RowBox[{"v", ",", "a"}], "]"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"dAx", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"dAx", "[", 
+            RowBox[{"m_", ",", "b_"}], "]"}]}], ":>", 
+          RowBox[{"dAx", "[", 
+           RowBox[{"a", ",", "b"}], "]"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"dAx", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"PA", "[", 
+            RowBox[{"m_", ",", "b_"}], "]"}]}], ":>", 
+          RowBox[{"PA", "[", 
+           RowBox[{"a", ",", "b"}], "]"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"dAx", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"PS", "[", 
+            RowBox[{"m_", ",", "b_"}], "]"}]}], ":>", 
+          RowBox[{"PS", "[", 
+           RowBox[{"a", ",", "b"}], "]"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"dAx", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], "^", "2"}], ":>", "10"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"PA", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], "^", "2"}], ":>", "5"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"PS", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], "^", "2"}], ":>", "5"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"PA", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"PA", "[", 
+            RowBox[{"m_", ",", "b_"}], "]"}]}], ":>", 
+          RowBox[{"PA", "[", 
+           RowBox[{"a", ",", "b"}], "]"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"PS", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"PS", "[", 
+            RowBox[{"m_", ",", "b_"}], "]"}]}], ":>", 
+          RowBox[{"PS", "[", 
+           RowBox[{"a", ",", "b"}], "]"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"PA", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"PS", "[", 
+            RowBox[{"m_", ",", "b_"}], "]"}]}], ":>", "0"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"PA", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"vec", "[", 
+            RowBox[{"v_", ",", "m_"}], "]"}]}], ":>", 
+          RowBox[{"vec", "[", 
+           RowBox[{"v", ",", "a"}], "]"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"PS", "[", 
+            RowBox[{"m_", ",", "a_"}], "]"}], " ", 
+           RowBox[{"vec", "[", 
+            RowBox[{"v_", ",", "m_"}], "]"}]}], ":>", "0"}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"vec", "[", 
+            RowBox[{"v_", ",", "m_"}], "]"}], " ", 
+           RowBox[{"vec", "[", 
+            RowBox[{"w_", ",", "m_"}], "]"}]}], ":>", 
+          RowBox[{"sS", "[", 
+           RowBox[{
+            RowBox[{"v", "[", 
+             RowBox[{"[", "1", "]"}], "]"}], ",", 
+            RowBox[{"w", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "]"}]}], ",", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"vec", "[", 
+            RowBox[{"v_", ",", "m_"}], "]"}], "^", "2"}], ":>", 
+          RowBox[{"sS", "[", 
+           RowBox[{
+            RowBox[{"v", "[", 
+             RowBox[{"[", "1", "]"}], "]"}], ",", 
+            RowBox[{"v", "[", 
+             RowBox[{"[", "1", "]"}], "]"}]}], "]"}]}]}], "}"}]}], "]"}]}], 
+    ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"tensor", ",", 
+          RowBox[{"{", 
+           RowBox[{"mu1", ",", "..", ",", "mur"}], "}"}]}], "}"}], ",", 
+        ".."}], "}"}], "->", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"tensor", " ", "D_mu1"}], ".."}], " ", "D_mur", " ", "G", " ",
+        "at", " ", "Q"}]}], "=", "K_n"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"axApply", "[", 
+      RowBox[{"terms_List", ",", "G_", ",", "n_"}], "]"}], ":=", 
+     RowBox[{"Total", "[", 
+      RowBox[{
+       RowBox[{"Function", "[", 
+        RowBox[{"t", ",", 
+         RowBox[{"axContract", "[", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"t", "[", 
+             RowBox[{"[", "1", "]"}], "]"}], " ", 
+            RowBox[{"Fold", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"axD", "[", 
+                RowBox[{"#1", ",", "#2", ",", "n", ",", 
+                 RowBox[{"axEll", "[", "n", "]"}], ",", 
+                 RowBox[{"axElly", "[", "n", "]"}]}], "]"}], "&"}], ",", "G", 
+              ",", 
+              RowBox[{"Reverse", "[", 
+               RowBox[{"t", "[", 
+                RowBox[{"[", "2", "]"}], "]"}], "]"}]}], "]"}]}], ",", "n"}], 
+          "]"}]}], "]"}], "/@", "terms"}], "]"}]}], ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"profile", " ", 
+      RowBox[{"piece", ":", 
+       RowBox[{
+        RowBox[{"-", "\[Omega]"}], " ", "U", 
+        RowBox[{"(", "X", ")"}]}]}]}], ",", 
+     RowBox[{"U", "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"1", "/", "2"}], " ", "X_a", " ", "X_a"}], "+", 
+       RowBox[{
+        RowBox[{"p", ".", "X"}], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"3", "/", "14"}], " ", "X_a", " ", "X_a"}], "+", 
+          RowBox[{
+           RowBox[{"1", "/", "5"}], " ", "X_I", " ", "X_I"}]}], ")"}]}]}]}], ",", 
+     RowBox[{
+      RowBox[{"p", "=", 
+       RowBox[{
+        RowBox[{"-", "K"}], "/", "\[Omega]"}]}], ";", 
+      RowBox[{"polarization", "=", 
+       RowBox[{"momentum", "=", "Q"}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"opU", "[", "n_", "]"}], ":=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{"\[Omega]", "[", "n", "]"}], "/", "2"}], ")"}]}], " ", 
+          RowBox[{"PA", "[", 
+           RowBox[{"\[Mu]1", ",", "\[Mu]2"}], "]"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Mu]1", ",", "\[Mu]2"}], "}"}]}], "}"}], ",", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"vec", "[", 
+           RowBox[{
+            RowBox[{"k", "[", "n", "]"}], ",", "\[Mu]1"}], "]"}], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"3", "/", "14"}], " ", 
+             RowBox[{"PA", "[", 
+              RowBox[{"\[Mu]2", ",", "\[Mu]3"}], "]"}]}], "+", 
+            RowBox[{
+             RowBox[{"1", "/", "5"}], " ", 
+             RowBox[{"PS", "[", 
+              RowBox[{"\[Mu]2", ",", "\[Mu]3"}], "]"}]}]}], ")"}]}], ",", 
+         RowBox[{"{", 
+          RowBox[{"\[Mu]1", ",", "\[Mu]2", ",", "\[Mu]3"}], "}"}]}], "}"}]}], 
+      "}"}]}], ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"metric", " ", 
+      RowBox[{"piece", ":", 
+       RowBox[{"polarization", "-", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "/", "2"}], ")"}], " ", "h_", 
+         RowBox[{"{", 
+          RowBox[{"mu", " ", "nu"}], "}"}], 
+         RowBox[{"(", "X", ")"}], " ", 
+         RowBox[{"K", "^", "nu"}]}]}]}]}], ",", 
+     RowBox[{"dotted", " ", "into", " ", 
+      RowBox[{"K_j", ":", 
+       RowBox[{"-", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"1", "/", "2"}], ")"}], "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"-", 
+            RowBox[{"(", 
+             RowBox[{"1", "/", "7"}], ")"}]}], 
+           RowBox[{"(", 
+            RowBox[{"X", ".", "K_j"}], ")"}], 
+           RowBox[{"(", 
+            RowBox[{"X", ".", "K"}], ")"}]}], "+", 
+          RowBox[{
+           RowBox[{"(", 
+            RowBox[{"K", ".", "K_j"}], ")"}], 
+           RowBox[{"(", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"3", "/", "7"}], " ", "X_a", " ", "X_a"}], "+", 
+             RowBox[{
+              RowBox[{"2", "/", "5"}], " ", "X_I", " ", "X_I"}]}], ")"}]}]}], 
+         "]"}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"opH", "[", 
+      RowBox[{"n_", ",", "j_"}], "]"}], ":=", 
+     RowBox[{"{", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"-", 
+          RowBox[{"(", 
+           RowBox[{"1", "/", "2"}], ")"}]}], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"-", 
+             RowBox[{"(", 
+              RowBox[{"1", "/", "7"}], ")"}]}], " ", 
+            RowBox[{"vec", "[", 
+             RowBox[{
+              RowBox[{"k", "[", "j", "]"}], ",", "\[Mu]1"}], "]"}], " ", 
+            RowBox[{"vec", "[", 
+             RowBox[{
+              RowBox[{"k", "[", "n", "]"}], ",", "\[Mu]2"}], "]"}]}], "+", 
+           RowBox[{
+            RowBox[{"sS", "[", 
+             RowBox[{"n", ",", "j"}], "]"}], " ", 
+            RowBox[{"(", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"3", "/", "7"}], " ", 
+               RowBox[{"PA", "[", 
+                RowBox[{"\[Mu]1", ",", "\[Mu]2"}], "]"}]}], "+", 
+              RowBox[{
+               RowBox[{"2", "/", "5"}], " ", 
+               RowBox[{"PS", "[", 
+                RowBox[{"\[Mu]1", ",", "\[Mu]2"}], "]"}]}]}], ")"}]}]}], 
+          ")"}]}], ",", 
+        RowBox[{"{", 
+         RowBox[{"\[Mu]1", ",", "\[Mu]2"}], "}"}]}], "}"}], "}"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"corrAxU", "[", 
+      RowBox[{"pure_", ",", "n_"}], "]"}], ":=", 
+     RowBox[{"axApply", "[", 
+      RowBox[{
+       RowBox[{"opU", "[", "n", "]"}], ",", 
+       RowBox[{"pure", "/.", " ", 
+        RowBox[{
+         RowBox[{
+          RowBox[{"S", "[", 
+           RowBox[{"a_", ",", "b_"}], "]"}], "/;", 
+          RowBox[{"MemberQ", "[", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"a", ",", "b"}], "}"}], ",", "n"}], "]"}]}], ":>", 
+         RowBox[{"QK", "[", 
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{"a", "===", "n"}], ",", "b", ",", "a"}], "]"}], "]"}]}]}],
+        ",", "n"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"corrAxH", "[", 
+      RowBox[{"pure_", ",", "n_"}], "]"}], ":=", 
+     RowBox[{"Sum", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Coefficient", "[", 
+         RowBox[{"pure", ",", 
+          RowBox[{"sS", "[", 
+           RowBox[{"n", ",", "j"}], "]"}]}], "]"}], " ", 
+        RowBox[{"axApply", "[", 
+         RowBox[{
+          RowBox[{"opH", "[", 
+           RowBox[{"n", ",", "j"}], "]"}], ",", "1", ",", "n"}], "]"}]}], ",", 
+       RowBox[{"{", 
+        RowBox[{"j", ",", 
+         RowBox[{"DeleteCases", "[", 
+          RowBox[{
+           RowBox[{"Range", "[", "4", "]"}], ",", "n"}], "]"}]}], "}"}]}], 
+      "]"}]}], ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"\[Epsilon]", "->", 
+      RowBox[{"0", " ", "at", " ", "fixed", " ", "z"}]}], ",", 
+     RowBox[{"keeping", " ", 
+      RowBox[{"Log", "[", "\[Epsilon]", "]"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"axEps0", "[", "e_", "]"}], ":=", 
+     RowBox[{
+      RowBox[{"Expand", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"e", "/.", " ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"Log", "[", 
+              RowBox[{"1", "/", "\[Epsilon]"}], "]"}], ":>", 
+             RowBox[{"-", "LogEps"}]}], ",", 
+            RowBox[{
+             RowBox[{"Log", "[", 
+              RowBox[{
+               RowBox[{"-", "1"}], "+", 
+               RowBox[{"1", "/", "\[Epsilon]"}]}], "]"}], ":>", 
+             RowBox[{
+              RowBox[{"Log", "[", 
+               RowBox[{"1", "-", "\[Epsilon]"}], "]"}], "-", "LogEps"}]}], ",", 
+            RowBox[{
+             RowBox[{"Log", "[", 
+              RowBox[{
+               RowBox[{"-", "z"}], "+", 
+               RowBox[{"1", "/", "\[Epsilon]"}]}], "]"}], ":>", 
+             RowBox[{
+              RowBox[{"Log", "[", 
+               RowBox[{"1", "-", 
+                RowBox[{"z", " ", "\[Epsilon]"}]}], "]"}], "-", "LogEps"}]}], 
+            ",", 
+            RowBox[{
+             RowBox[{"Log", "[", 
+              RowBox[{
+               RowBox[{"-", "zbar"}], "+", 
+               RowBox[{"1", "/", "\[Epsilon]"}]}], "]"}], ":>", 
+             RowBox[{
+              RowBox[{"Log", "[", 
+               RowBox[{"1", "-", 
+                RowBox[{"zbar", " ", "\[Epsilon]"}]}], "]"}], "-", 
+              "LogEps"}]}]}], "}"}]}], ")"}], "/.", " ", 
+        RowBox[{"\[Epsilon]", "->", "0"}]}], "]"}], "/.", " ", 
+      RowBox[{"LogEps", "->", 
+       RowBox[{"Log", "[", "\[Epsilon]", "]"}]}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"===", 
+       RowBox[{"==", 
+        RowBox[{"cell", " ", "3"}]}]}], ":", 
+      RowBox[{
+       RowBox[{"apply", " ", "to", " ", "the", " ", "4"}], "-", 
+       RowBox[{"axion", " ", "correlator"}]}]}], ",", 
+     RowBox[{
+      RowBox[{"each", " ", "leg", " ", "n"}], "=", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"1", ".."}], "4", " ", 
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+          "results", " ", "multiply", " ", "the", " ", "physical", " ", 
+           "KN"}], ",", 
+          RowBox[{"like", " ", "the", " ", "Pure", " ", "files"}]}], ")"}]}], 
+       "===", "=="}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"corrAx4ptU", "=", 
+     RowBox[{"AssociationMap", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"corrAxU", "[", 
+         RowBox[{"corr2nd4ptTracedPure", ",", "#"}], "]"}], "&"}], ",", 
+       RowBox[{"Range", "[", "4", "]"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"corrAx4ptH", "=", 
+     RowBox[{"AssociationMap", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"corrAxH", "[", 
+         RowBox[{"corr2nd4ptTracedPure", ",", "#"}], "]"}], "&"}], ",", 
+       RowBox[{"Range", "[", "4", "]"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"corrAx4ptEps0", "=", 
+     RowBox[{"AssociationMap", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"axEps0", "[", 
+         RowBox[{
+          RowBox[{"corrAx4ptU", "[", "#", "]"}], "+", 
+          RowBox[{"corrAx4ptH", "[", "#", "]"}]}], "]"}], "&"}], ",", 
+       RowBox[{"Range", "[", "4", "]"}]}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"corrAx4ptFreeEpsilon", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Select", "[", 
+        RowBox[{"#", ",", 
+         RowBox[{
+          RowBox[{"FreeQ", "[", 
+           RowBox[{"#", ",", 
+            RowBox[{"Log", "[", "\[Epsilon]", "]"}]}], "]"}], "&"}]}], "]"}], 
+       "&"}], "/@", "corrAx4ptEps0"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"corrAx4ptOnlyEpsilon", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Select", "[", 
+        RowBox[{"#", ",", 
+         RowBox[{
+          RowBox[{"!", 
+           RowBox[{"FreeQ", "[", 
+            RowBox[{"#", ",", 
+             RowBox[{"Log", "[", "\[Epsilon]", "]"}]}], "]"}]}], "&"}]}], 
+        "]"}], "&"}], "/@", "corrAx4ptEps0"}]}], ";"}], "\[IndentingNewLine]",
+    "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{"===", 
+      RowBox[{"==", 
+       RowBox[{"cell", " ", "4"}]}]}], ":", 
+     RowBox[{"export", "===", "=="}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Export", "[", 
+     RowBox[{
+      RowBox[{"sc", "<>", "\"\<corrAx4ptU.m\>\""}], ",", "corrAx4ptU"}], 
+     "]"}], ";", 
+    RowBox[{"Export", "[", 
+     RowBox[{
+      RowBox[{"sc", "<>", "\"\<corrAx4ptH.m\>\""}], ",", "corrAx4ptH"}], 
+     "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Export", "[", 
+     RowBox[{
+      RowBox[{"sc", "<>", "\"\<corrAx4ptFreeEpsilon.m\>\""}], ",", 
+      "corrAx4ptFreeEpsilon"}], "]"}], ";", 
+    RowBox[{"Export", "[", 
+     RowBox[{
+      RowBox[{"sc", "<>", "\"\<corrAx4ptOnlyEpsilon.m\>\""}], ",", 
+      "corrAx4ptOnlyEpsilon"}], "]"}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.0057480682367496`*^9, 4.005748068236788*^9}},
+ CellLabel->"In[1]:=",ExpressionUUID->"2ce2f485-015e-4d32-b733-e3d20c22fcac"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"TraceCorrelator: \"\>", "\[InvisibleSpace]", "12", 
+   "\[InvisibleSpace]", "\<\" terms, \"\>", "\[InvisibleSpace]", "4", 
+   "\[InvisibleSpace]", "\<\" gamma structures\"\>"}],
+  SequenceForm["TraceCorrelator: ", 12, " terms, ", 4, " gamma structures"],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0057480706892567`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"f56c1ede-3eae-4471-b1a0-6d4de431786c"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"TraceCorrelator: \"\>", "\[InvisibleSpace]", "4", 
+   "\[InvisibleSpace]", "\<\" nonzero structures, \"\>", "\[InvisibleSpace]", 
+   "3", "\[InvisibleSpace]", "\<\" distinct traced values; max fit residual \
+\"\>", "\[InvisibleSpace]", "2.6045900902165892`*^-15", 
+   "\[InvisibleSpace]", "\<\"; \"\>", "\[InvisibleSpace]", "0", 
+   "\[InvisibleSpace]", "\<\" s\"\>"}],
+  SequenceForm[
+  "TraceCorrelator: ", 4, " nonzero structures, ", 3, 
+   " distinct traced values; max fit residual ", 2.6045900902165892`*^-15, 
+   "; ", 0, " s"],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0057480708481283`*^9},
+ CellLabel->
+  "During evaluation of \
+In[1]:=",ExpressionUUID->"bb61a9cc-11b5-49b0-ba13-bf0ac91f19b8"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{808, 623},
+WindowMargins->{{4, Automatic}, {Automatic, 4}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"af80cd51-7eb1-49bb-8db2-fb7af26053ee"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 35199, 1020, 3151, "Input",ExpressionUUID->"2ce2f485-015e-4d32-b733-e3d20c22fcac"],
+Cell[CellGroupData[{
+Cell[35800, 1046, 481, 10, 28, "Print",ExpressionUUID->"f56c1ede-3eae-4471-b1a0-6d4de431786c"],
+Cell[36284, 1058, 762, 16, 52, "Print",ExpressionUUID->"bb61a9cc-11b5-49b0-ba13-bf0ac91f19b8"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
